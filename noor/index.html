@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noor — Learn Islam, boldly</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3efe6;--ink:#111014;--blue:#2b3bff;--orange:#ff5b2e;--lilac:#c7b6ff;--lime:#d7ff3d;--pink:#ff9ecb;--sky:#9ad8ff;--mute:#6b6874;--b:2.5px solid var(--ink);--sh:5px 5px 0 var(--ink)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:"Bricolage Grotesque",system-ui,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+.ar{font-family:Amiri,serif;direction:rtl}
+.it{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400}
+.mute{color:var(--mute)}
+.box{background:#fff;border:var(--b);border-radius:22px;box-shadow:var(--sh)}
+.btn{background:var(--ink);color:var(--paper);font-weight:800;padding:14px 24px;border-radius:99px;border:var(--b);transition:.15s;white-space:nowrap}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--blue)}
+.btn.alt{background:var(--lime);color:var(--ink)}
+.tag{display:inline-flex;align-items:center;gap:6px;border:var(--b);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:600;background:#fff}
+.bar{height:12px;border:2px solid var(--ink);border-radius:99px;overflow:hidden;background:#fff}.bar span{display:block;height:100%;background:var(--c,var(--blue));border-right:2px solid var(--ink)}
+/* view switch */
+.switch{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:90;display:flex;background:var(--ink);border-radius:99px;padding:4px}
+.switch button{color:#aaa;padding:7px 16px;border-radius:99px;font-size:13px;font-weight:700}
+.switch button.on{background:var(--lime);color:var(--ink)}
+.view{display:none}.view.on{display:block;animation:in .5s}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+/* ========== LANDING ========== */
+.top{display:flex;justify-content:space-between;align-items:center;padding:70px 5vw 0}
+.logo{font-weight:800;font-size:26px;letter-spacing:-.04em;display:flex;align-items:center;gap:8px}
+.logo b{width:36px;height:36px;border-radius:50%;background:var(--blue);display:grid;place-items:center;color:#fff;font-family:Amiri;font-size:20px;border:var(--b)}
+.top nav{display:flex;gap:26px;font-weight:600}.top nav a{color:inherit;text-decoration:none}
+.hero{padding:50px 5vw 40px;position:relative}
+.hero h1{font-size:clamp(54px,11.5vw,190px);line-height:.86;letter-spacing:-.06em;font-weight:800}
+.hero h1 .it{letter-spacing:-.02em;color:var(--blue)}
+.hero h1 .stk{display:inline-block;background:var(--orange);color:var(--paper);border-radius:.18em;padding:0 .12em;transform:rotate(-2deg)}
+.heroRow{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:20px;margin-top:40px;align-items:stretch}
+.heroRow p{font-size:20px;line-height:1.45}
+.sticker{position:absolute;right:6vw;top:40px;width:150px;height:150px;border-radius:50%;background:var(--lime);border:var(--b);display:grid;place-items:center;text-align:center;font-weight:800;font-size:14px;animation:rot 14s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.marq{border-block:var(--b);background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;padding:16px 0;margin-top:50px}
+.marq div{display:inline-block;animation:mq 30s linear infinite;font-size:30px;font-weight:800}
+.marq span{margin:0 24px}.marq .ar{color:var(--lime);font-size:34px}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:90px 5vw}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.sh h2{font-size:clamp(40px,6vw,88px);line-height:.92;letter-spacing:-.05em;font-weight:800;max-width:900px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.cc{grid-column:span 4;border:var(--b);border-radius:26px;padding:26px;position:relative;overflow:hidden;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;transition:.2s;background:var(--c)}
+.cc:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--ink)}
+.cc.wide{grid-column:span 8}
+.cc .n{font-weight:800;font-size:14px}
+.cc h3{font-size:clamp(28px,3vw,42px);line-height:.95;letter-spacing:-.04em;font-weight:800;margin-top:auto}
+.cc p{font-size:15px;margin-top:10px;max-width:420px}
+.cc .glyph{position:absolute;right:16px;top:-10px;font-size:110px;opacity:.9;line-height:1}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feat .box{padding:28px}
+.feat h3{font-size:28px;letter-spacing:-.03em;margin:16px 0 8px;line-height:1}
+.ico{width:56px;height:56px;border-radius:16px;border:var(--b);display:grid;place-items:center;font-size:26px}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.chatDemo{background:var(--ink);color:var(--paper);border-radius:26px;padding:26px;border:var(--b)}
+.big-cta{margin:0 5vw 40px;background:var(--blue);color:#fff;border:var(--b);border-radius:34px;padding:clamp(40px,7vw,90px);position:relative;overflow:hidden}
+.big-cta h2{font-size:clamp(42px,7vw,110px);line-height:.9;letter-spacing:-.05em}
+.foot{padding:30px 5vw 60px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-weight:600}
+/* ========== DASHBOARD ========== */
+.app{display:grid;grid-template-columns:230px 1fr 360px;min-height:100vh;padding-top:56px}
+.side{padding:20px;border-right:var(--b);position:sticky;top:56px;height:calc(100vh - 56px);display:flex;flex-direction:column;gap:6px}
+.side a{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;font-weight:700;cursor:pointer;border:2.5px solid transparent}
+.side a.on{background:var(--lime);border:var(--b);box-shadow:3px 3px 0 var(--ink)}
+.side a:hover:not(.on){border-color:var(--ink)}
+.main{padding:28px clamp(16px,3vw,36px) 120px;min-width:0}
+.hi{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.hi h1{font-size:clamp(34px,4.5vw,58px);letter-spacing:-.05em;line-height:.95}
+.chips{display:flex;gap:8px}
+.chip{border:var(--b);border-radius:99px;padding:7px 14px;font-weight:800;background:#fff}
+.kp{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:16px;margin:26px 0 34px}
+.cont{background:var(--orange);padding:24px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.cont h3{font-size:30px;letter-spacing:-.04em;line-height:1;margin:10px 0 6px}
+.ring{width:96px;flex:none}
+.heat{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin-top:12px}.heat i{aspect-ratio:1;border-radius:6px;border:2px solid var(--ink)}
+.kp .box{padding:20px}
+.num{font-size:44px;font-weight:800;letter-spacing:-.05em;line-height:1;margin:8px 0 12px}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.co{border:var(--b);border-radius:22px;padding:20px;background:#fff;cursor:pointer;transition:.15s;position:relative}
+.co:hover{transform:translate(-3px,-3px);box-shadow:var(--sh)}
+.co .ico{background:var(--c)}
+.co h4{font-size:22px;letter-spacing:-.03em;margin:16px 0 2px;line-height:1.05}
+.co .new{position:absolute;top:16px;right:16px;background:var(--ink);color:var(--lime);font-size:11px;font-weight:800;padding:4px 9px;border-radius:99px}
+.rail{border-left:var(--b);position:sticky;top:56px;height:calc(100vh - 56px);display:flex;flex-direction:column;background:var(--ink);color:var(--paper);padding:20px}
+.bh{display:flex;gap:12px;align-items:center;padding-bottom:14px;border-bottom:1px solid #333}
+.av{width:48px;height:48px;border-radius:50%;background:var(--lilac);border:2.5px solid var(--paper);display:grid;place-items:center;font-size:24px;animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.08)}}
+.msgs{flex:1;overflow-y:auto;padding:14px 0;display:flex;flex-direction:column;gap:8px}
+.bub{background:#25242a;padding:12px 14px;border-radius:18px 18px 18px 4px;font-size:14px;line-height:1.5;max-width:92%}
+.bub.me{background:var(--lime);color:var(--ink);align-self:flex-end;border-radius:18px 18px 4px 18px;font-weight:600}
+.src{display:inline-block;margin-top:8px;font-size:11px;font-weight:700;background:var(--lilac);color:var(--ink);padding:3px 9px;border-radius:99px}
+.src.x{background:var(--orange)}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.sugg button{border:1.5px solid #444;color:#ccc;font-size:12px;padding:7px 11px;border-radius:99px;background:none}
+.sugg button:hover{border-color:var(--lime);color:var(--lime)}
+.inp{display:flex;gap:8px;background:#25242a;border-radius:99px;padding:6px}
+.inp input{flex:1;min-width:0;background:none;border:0;color:var(--paper);outline:none;padding:0 12px;font:inherit}
+.inp button{background:var(--lime);color:var(--ink);border-radius:50%;width:40px;height:40px;font-weight:800;font-size:18px}
+.guard{font-size:11px;color:#999;margin-top:10px}
+.dots span{display:inline-block;width:7px;height:7px;border-radius:50%;background:#999;margin:0 2px;animation:dt 1s infinite}.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes dt{50%{transform:translateY(-5px)}}
+.fab,.tabs,.close{display:none}
+/* modal */
+.modal{position:fixed;inset:0;background:#111014aa;z-index:100;display:none;align-items:flex-end;justify-content:center}
+.modal.on{display:flex}
+.sheet{width:min(900px,100%);max-height:92vh;overflow:auto;background:var(--paper);border:var(--b);border-bottom:0;border-radius:30px 30px 0 0;padding:clamp(20px,4vw,36px);animation:up .4s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes up{from{transform:translateY(100%)}}
+.mh{display:flex;gap:16px;align-items:center}
+.mh h2{font-size:clamp(30px,5vw,52px);letter-spacing:-.05em;line-height:.95}
+.x{margin-left:auto;width:44px;height:44px;border-radius:50%;border:var(--b);background:#fff;font-weight:800;flex:none}
+.unit{display:flex;gap:14px;align-items:center;padding:14px;border-radius:18px;border:var(--b);margin-top:10px;background:#fff;cursor:pointer;transition:.15s}
+.unit:hover{transform:translateX(4px)}
+.st{width:38px;height:38px;border-radius:50%;border:var(--b);display:grid;place-items:center;font-weight:800;flex:none}
+.tl{margin:24px 0;display:grid;gap:12px}
+.ev{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;opacity:0;transform:translateY(16px) rotate(-1deg);transition:.5s cubic-bezier(.2,.9,.3,1.3)}
+.ev.in{opacity:1;transform:none}
+.ev .yr{background:var(--ink);color:var(--lime);font-weight:800;border-radius:12px;padding:8px 12px;font-size:13px;min-width:110px;text-align:center}
+.ev .box{padding:12px 16px;box-shadow:3px 3px 0 var(--ink)}
+.flip{perspective:900px;height:170px;cursor:pointer;margin-top:10px}
+.flip>div{position:relative;height:100%;transition:transform .7s;transform-style:preserve-3d}.flip.on>div{transform:rotateY(180deg)}
+.fc{position:absolute;inset:0;backface-visibility:hidden;border:var(--b);border-radius:22px;display:grid;place-items:center;text-align:center;padding:18px;background:var(--lilac);box-shadow:var(--sh)}
+.fc.bk{transform:rotateY(180deg);background:var(--lime)}
+.quiz button{display:block;width:100%;text-align:left;background:#fff;border:var(--b);padding:16px;border-radius:16px;margin-top:10px;font-weight:700;font-size:16px;box-shadow:0 4px 0 var(--ink);transition:.1s}
+.quiz button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.quiz .ok{background:var(--lime)}.quiz .no{background:var(--orange);animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pop{position:fixed;z-index:200;font-weight:800;background:var(--ink);color:var(--lime);padding:6px 12px;border-radius:99px;pointer-events:none;animation:pp 1s forwards}
+@keyframes pp{to{transform:translateY(-70px) scale(1.2);opacity:0}}
+/* ========== RESPONSIVE ========== */
+@media(max-width:1200px){.app{grid-template-columns:200px 1fr}
+ .rail{position:fixed;right:0;top:0;height:100%;width:min(400px,100%);z-index:95;transform:translateX(105%);transition:.35s;border-left:var(--b)}
+ .rail.on{transform:none}.close{display:block;margin-left:auto;background:none;color:var(--paper);font-size:24px}
+ .fab{display:grid;place-items:center;position:fixed;right:20px;bottom:24px;width:64px;height:64px;border-radius:50%;background:var(--lilac);border:var(--b);box-shadow:var(--sh);font-size:28px;z-index:80}}
+@media(max-width:900px){.heroRow,.feat,.demo{grid-template-columns:1fr}.cc,.cc.wide{grid-column:span 12}.cc{min-height:220px}
+ .top nav{display:none}.sticker{width:100px;height:100px;font-size:11px;top:10px}
+ .app{grid-template-columns:1fr}.side{display:none}.kp{grid-template-columns:1fr 1fr}.cont{grid-column:span 2}
+ .tabs{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--paper);border-top:var(--b);z-index:70;justify-content:space-around;padding:8px 0 14px}
+ .tabs a{display:flex;flex-direction:column;align-items:center;font-size:11px;font-weight:700;gap:2px}.tabs a.on{color:var(--blue)}
+ .fab{bottom:88px}}
+@media(max-width:520px){.kp{grid-template-columns:1fr}.cont{grid-column:auto;flex-direction:column;align-items:flex-start}.ev{grid-template-columns:1fr}.ev .yr{justify-self:start}.hero h1{font-size:15vw}.cta-row{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="switch"><button class="on" onclick="go('lp')">Landing</button><button onclick="go('db')">Dashboard</button></div>
+
+<!-- ============ LANDING ============ -->
+<div id="lp" class="view on">
+ <div class="top"><div class="logo"><b>ن</b>noor.</div>
+  <nav><a href="#paths">Paths</a><a href="#how">How it works</a><a href="#ai">Noor AI</a></nav>
+  <button class="btn" onclick="go('db')">Start free →</button></div>
+
+ <div class="hero">
+  <div class="sticker"><div>★ FREE<br>5 MIN<br>A DAY ★</div></div>
+  <h1>Learn your<br><span class="it">deen</span> like it's<br><span class="stk">exciting.</span></h1>
+  <div class="heroRow">
+   <p>Aqeedah, Fiqh, Seerah, Hadith and the Qur'an, rebuilt as bite-size interactive lessons, with an AI study buddy that <b>always cites its source</b>.</p>
+   <div class="box" style="padding:22px;background:var(--lilac)"><div style="display:flex;justify-content:space-between;font-weight:800"><span>🔥 12 day streak</span><span>+40 XP</span></div>
+    <div style="margin:16px 0 6px;font-weight:600">Seerah: The Hijrah</div><div class="bar" style="--c:var(--blue)"><span style="width:68%"></span></div>
+    <div style="margin:12px 0 6px;font-weight:600">Fiqh: Wudu &amp; Salah</div><div class="bar" style="--c:var(--orange)"><span style="width:92%"></span></div></div>
+   <div class="box" style="padding:22px;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;justify-content:space-between;gap:14px">
+    <div class="ar" style="font-size:30px;color:var(--lime);text-align:right">فَإِنَّ مَعَ الْعُسْرِ يُسْرًا</div>
+    <div>"For indeed, with hardship comes ease." <span style="color:#999">Ash-Sharh 94:5</span></div>
+    <div class="cta-row" style="display:flex;gap:10px"><button class="btn alt" onclick="go('db')">Begin journey</button></div></div>
+  </div>
+ </div>
+
+ <div class="marq"><div id="mq"></div></div>
+
+ <section id="paths">
+  <div class="sh"><h2>Nine paths.<br><span class="it">Zero</span> boring textbooks.</h2><span class="tag">240+ lessons · scholar-reviewed</span></div>
+  <div class="grid" id="paths-grid"></div>
+ </section>
+
+ <section id="how" style="background:#fff;border-block:var(--b)">
+  <div class="sh"><h2>Built like a game.<br>Grounded like a <span class="it">scholar.</span></h2></div>
+  <div class="feat">
+   <div class="box" style="background:var(--sky)"><div class="ico" style="background:#fff">🎬</div><h3>Chapters that move</h3><p>Timelines that unfold, Hijrah maps, flip cards and side-by-side madhab comparisons.</p></div>
+   <div class="box" style="background:var(--pink)"><div class="ico" style="background:#fff">🎯</div><h3>Streaks &amp; mastery</h3><p>XP, daily goals and spaced review keep what you learn fresh, as a habit rather than a grind.</p></div>
+   <div class="box" style="background:var(--lime)"><div class="ico" style="background:#fff">🧭</div><h3>Adaptive path</h3><p>A placement quiz sets your level, from learning Al-Fatiha to usul al-fiqh. Units unlock as you master them.</p></div>
+  </div>
+  <div class="demo" id="ai">
+   <div class="chatDemo"><div style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><div class="av" style="width:40px;height:40px;font-size:20px">✦</div><b>Noor AI</b></div>
+    <div style="display:flex;flex-direction:column;gap:8px"><div class="bub me">Does sleep break wudu?</div><div class="bub">Deep sleep, where you lose awareness, breaks wudu for the majority of scholars. Light dozing while seated firmly does not.<br><span class="src">📖 Abu Dawud 203 · Muslim 376</span></div><div class="bub me">Is music halal?</div><div class="bub">Scholars differ on this and I don't have a verified answer to give you, so I won't guess. Please ask a qualified scholar.<br><span class="src x">🛡 Not answered: no verified source</span></div></div></div>
+   <div class="box" style="padding:clamp(24px,4vw,44px);background:var(--orange);display:flex;flex-direction:column;justify-content:center"><span class="tag" style="align-self:flex-start">🛡 Source-first AI</span><h3 style="font-size:clamp(34px,4vw,56px);letter-spacing:-.05em;line-height:.95;margin:18px 0 12px">An AI that would rather say <span class="it">"I don't know"</span> than guess.</h3><p style="font-size:17px">Noor answers only from a curated base of Qur'an, sahih hadith and classical works. Every answer comes with a reference.</p></div>
+  </div>
+ </section>
+
+ <section style="padding-bottom:0"><div class="big-cta"><h2>"Seeking knowledge is an obligation upon every Muslim."</h2><p style="margin:18px 0 30px;font-size:18px;opacity:.85">Sunan Ibn Majah 224</p><button class="btn alt" onclick="go('db')">Start learning, it's free →</button>
+  <div class="ar" style="position:absolute;right:-20px;bottom:-60px;font-size:260px;opacity:.15;line-height:1">اقْرَأْ</div></div></section>
+ <div class="foot"><span class="logo" style="font-size:20px">noor.</span><span class="mute">© 2026 · Sources cited in every lesson</span></div>
+</div>
+
+<!-- ============ DASHBOARD ============ -->
+<div id="db" class="view">
+<div class="app">
+ <aside class="side"><div class="logo" style="margin:4px 8px 20px">noor.</div>
+  <a class="on">🏠 Home</a><a>📚 Paths</a><a>🔁 Review</a><a>🏆 Leagues</a><a>📖 Qur'an</a><a>🤲 Du'a deck</a>
+  <div class="box" style="margin-top:auto;padding:16px;background:var(--lilac)"><b>Daily ayah</b><div class="ar" style="font-size:22px;margin:8px 0">وَقُل رَّبِّ زِدْنِي عِلْمًا</div><div style="font-size:12px">"My Lord, increase me in knowledge." 20:114</div></div>
+ </aside>
+
+ <main class="main">
+  <div class="hi"><div><div class="mute" style="font-weight:600">Assalamu alaikum 👋</div><h1>Welcome back, <span class="it">Yusuf</span></h1></div>
+   <div class="chips"><span class="chip">🔥 12</span><span class="chip" style="background:var(--lime)">⚡ <span id="xp">1,240</span></span><span class="chip">❤️ 5</span></div></div>
+
+  <div class="kp">
+   <div class="box cont"><div><span class="tag">▶ CONTINUE</span><h3>The Hijrah to Madinah</h3><div style="font-weight:600">Seerah · Unit 3 · Lesson 4/6</div><button class="btn" style="margin-top:16px" onclick="openCourse(2,1)">Resume →</button></div>
+    <svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="#fff" stroke="#111014" stroke-width="2"/><circle cx="18" cy="18" r="12" fill="none" stroke="#111014" stroke-width="5" stroke-dasharray="51 76" transform="rotate(-90 18 18)"/><text x="18" y="20.5" text-anchor="middle" font-size="7" font-weight="800" fill="#111014">68%</text></svg></div>
+   <div class="box" style="background:var(--sky)"><b>Daily goal</b><div class="num">30<span style="font-size:20px">/50 XP</span></div><div class="bar" style="--c:var(--ink)"><span style="width:60%"></span></div></div>
+   <div class="box"><b>Last 27 days</b><div class="heat" id="heat"></div></div>
+  </div>
+
+  <div class="hi" style="margin-bottom:16px"><h2 style="font-size:30px;letter-spacing:-.04em">Your paths</h2><span class="tag">9 paths</span></div>
+  <div class="cg" id="courses"></div>
+ </main>
+
+ <aside class="rail" id="rail">
+  <div class="bh"><div class="av">✦</div><div><b style="font-size:18px">Noor AI</b><div style="font-size:12px;color:#999">Qur'an · Sahih hadith · Classical tafsir</div></div><button class="close" onclick="rail.classList.remove('on')">✕</button></div>
+  <div class="msgs" id="msgs"></div>
+  <div class="sugg" id="sugg"></div>
+  <div class="inp"><input id="q" placeholder="Ask anything you're learning…" onkeydown="if(event.key==='Enter')ask()"><button onclick="ask()">↑</button></div>
+  <div class="guard">🛡 Every answer is cited. When there's no source, Noor says "I don't know".</div>
+ </aside>
+</div>
+<button class="fab" onclick="rail.classList.add('on')">✦</button>
+<nav class="tabs"><a class="on">🏠<span>Home</span></a><a>📚<span>Paths</span></a><a>🔁<span>Review</span></a><a>🏆<span>Leagues</span></a></nav>
+</div>
+
+<div class="modal" id="modal" onclick="if(event.target===this)this.classList.remove('on')"><div class="sheet" id="sheet"></div></div>
+
+<script>
+const C=[
+ {t:"Theology & Reasoning",ic:"🧠",c:"#9ad8ff",p:42,g:"∞",d:"Tawhid, the Names & Attributes, and rational proofs for the Creator.",u:["Tawhid & its categories","Names & Attributes","Proofs of the Creator","Prophethood & Revelation","The Unseen & Qadar"]},
+ {t:"Fiqh",ic:"⚖️",c:"#d7ff3d",p:71,g:"§",d:"Purification, Salah, Fasting and Zakat, with the four madhabs side by side.",u:["Purification & Wudu","Salah step by step","Fasting & Ramadan","Zakat calculator lab","Usul al-Fiqh basics"]},
+ {t:"Seerah & Caliphs",ic:"🐪",c:"#ff5b2e",p:68,g:"☾",d:"The Prophet's ﷺ life on animated timelines, then the Rashidun era.",u:["Arabia before Islam","Revelation in Makkah","The Hijrah","Madinah & the battles","Abu Bakr & Umar (RA)","Uthman & Ali (RA)"]},
+ {t:"Sunnah & Hadith",ic:"📜",c:"#c7b6ff",p:25,g:"“",d:"The 40 Nawawi hadiths, isnad chains, and how hadith are graded.",u:["What is Sunnah?","Isnad & Matn","Sahih, Hasan, Da'if","Arba'in an-Nawawi","The Six Books"]},
+ {t:"Qur'anic Teachings",ic:"📖",c:"#ff9ecb",p:54,g:"ق",d:"Thematic passages, the stories of the prophets, and the context of revelation.",u:["Al-Fatiha deep dive","Stories of the Prophets","Ayat al-Kursi","Juz 'Amma themes","Asbab an-Nuzul"]},
+ {t:"Comparative Religion",ic:"🔭",c:"#2b3bff",p:12,g:"⊕",d:"Islam alongside other faiths, plus the schools of thought within Islam.",u:["Abrahamic common ground","Concepts of God compared","Scripture & preservation","Schools within Islam","Respectful dialogue"]},
+ {t:"Arabic for Qur'an",ic:"🔤",c:"#ffd23d",p:88,g:"ب",d:"Letters, harakat and colour-coded tajweed, building to fluent recitation.",u:["The 28 letters","Harakat & sukun","Joining letters","Tajweed rules","Reading Juz 'Amma"]},
+ {t:"Salah & Du'a",ic:"🤲",c:"#7ef0c0",p:95,g:"☼",d:"An interactive prayer walkthrough and daily adhkar flashcards.",u:["Wudu animated","Each position of salah","Morning & evening adhkar","Du'a for every occasion"]},
+ {t:"Akhlaq & Heart",ic:"💛",c:"#ffb38a",p:0,g:"♡",d:"Manners, purifying the heart, and the prophetic character.",u:["Sincerity","Patience & Gratitude","Rights of others","Diseases of the heart"],n:1}];
+const $=id=>document.getElementById(id), rail=$('rail');
+$('paths-grid').innerHTML=C.map((c,i)=>`<div class="cc ${[0,4,8].includes(i)?'wide':''}" style="--c:${c.c};${c.c=='#2b3bff'?'color:#fff':''}" onclick="go('db');openCourse(${i})"><span class="glyph">${c.ic}</span><span class="n">0${i+1} / ${c.u.length} units</span><div><h3>${c.t}</h3><p>${c.d}</p></div></div>`).join('');
+const mq=["Aqeedah","ar:عقيدة","Fiqh","ar:فقه","Seerah","ar:سيرة","Hadith","ar:حديث","Qur'an","ar:قرآن","Arabic","ar:عربي"].map(w=>w.startsWith('ar:')?`<span class="ar">${w.slice(3)}</span>`:`<span>${w} ✦</span>`).join('');$('mq').innerHTML=mq+mq;
+$('courses').innerHTML=C.map((c,i)=>`<div class="co" style="--c:${c.c}" onclick="openCourse(${i})">${c.n?'<span class="new">NEW</span>':''}<div class="ico">${c.ic}</div><h4>${c.t}</h4><div class="mute" style="font-size:14px;font-weight:600">${c.u.length} units</div><div style="display:flex;gap:10px;align-items:center;margin-top:14px"><div class="bar" style="flex:1"><span style="width:${c.p}%"></span></div><b>${c.p}%</b></div></div>`).join('');
+$('heat').innerHTML=Array.from({length:27},()=>{const v=Math.random();return`<i style="background:${v>.7?'#2b3bff':v>.45?'#c7b6ff':v>.25?'#d7ff3d':'#fff'}"></i>`}).join('');
+function go(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==id));document.querySelectorAll('.switch button').forEach((b,i)=>b.classList.toggle('on',(i==0)==(id=='lp')));scrollTo(0,0)}
+function openCourse(i,les){const c=C[i],done=Math.round(c.u.length*c.p/100);
+ $('sheet').innerHTML=`<div class="mh"><div class="ico" style="background:${c.c};width:64px;height:64px;font-size:30px">${c.ic}</div><div><div class="mute" style="font-weight:700">${c.p}% complete</div><h2>${c.t}</h2></div><button class="x" onclick="modal.classList.remove('on')">✕</button></div>
+ <p style="font-size:18px;margin:14px 0">${c.d}</p><div class="bar" style="--c:${c.c}"><span style="width:${c.p}%"></span></div>
+ <div id="units">${c.u.map((u,k)=>`<div class="unit" onclick="lesson()"><div class="st" style="background:${k<done?c.c:k==done?'var(--ink)':'#e6e1d6'};color:${k==done?'var(--lime)':'var(--ink)'}">${k<done?'✓':k==done?'▶':'🔒'}</div><div style="flex:1"><b>Unit ${k+1}: ${u}</b><div class="mute" style="font-size:13px">${4+k} lessons · quiz · reflection</div></div><b style="font-size:13px">${k<done?'Review':k==done?'Continue':''}</b></div>`).join('')}</div><div id="ls"></div>`;
+ modal.classList.add('on');if(les)lesson()}
+function lesson(){$('units').style.display='none';
+ $('ls').innerHTML=`<button class="btn" style="margin-top:20px;padding:9px 16px" onclick="units.style.display='';ls.innerHTML=''">← Units</button>
+ <h3 style="font-size:32px;letter-spacing:-.04em;margin:22px 0 4px">The Hijrah, <span class="it">step by step</span></h3><p class="mute">Hit play and watch the journey unfold.</p>
+ <button class="btn alt" style="margin-top:14px" onclick="play()">▶ Play timeline</button>
+ <div class="tl">${[["622 CE · Night","Quraysh plot against the Prophet ﷺ. Ali (RA) sleeps in his bed."],["Cave of Thawr","Three days in hiding with Abu Bakr (RA). \"Do not grieve; indeed Allah is with us.\" (9:40)"],["The road","About 450 km on the coastal route, guided by Abdullah ibn Urayqit."],["Quba","The first masjid in Islam is built."],["Madinah","Welcomed with joy. The Islamic calendar later counts from this year."]].map(e=>`<div class="ev"><div class="yr">${e[0]}</div><div class="box">${e[1]}</div></div>`).join('')}</div>
+ <div class="flip" onclick="this.classList.toggle('on')"><div><div class="fc"><div><b style="font-size:12px">TAP TO FLIP</b><div style="font-size:20px;font-weight:800;margin-top:6px">Who stayed behind to return the trusts people had left with the Prophet ﷺ?</div></div></div><div class="fc bk"><div><div style="font-size:26px;font-weight:800">Ali ibn Abi Talib (RA)</div><div>Even toward his enemies, the Prophet ﷺ kept every trust.</div></div></div></div></div>
+ <div class="quiz" style="margin-top:26px"><b style="font-size:20px">✦ Checkpoint: Where was the first masjid built?</b>${["Makkah","Quba","Ta'if"].map((o,k)=>`<button onclick="ans(this,${k==1})">${o}</button>`).join('')}</div>`;play()}
+function play(){document.querySelectorAll('.ev').forEach((e,k)=>{e.classList.remove('in');setTimeout(()=>e.classList.add('in'),150+k*450)})}
+function ans(b,ok){b.classList.add(ok?'ok':'no');if(!ok)return;const r=b.getBoundingClientRect(),p=document.createElement('div');p.className='pop';p.textContent='+15 XP';p.style.left=r.left+r.width/2-30+'px';p.style.top=r.top+'px';document.body.appendChild(p);setTimeout(()=>p.remove(),1000);$('xp').textContent=(+$('xp').textContent.replace(',','')+15).toLocaleString()}
+// Noor AI demo: answers only from a vetted, cited knowledge base and refuses otherwise
+const KB=[
+ {k:["wudu","sleep"],a:"Deep sleep, where you lose awareness, breaks wudu for the majority of scholars. Light dozing while seated firmly does not.",s:"Abu Dawud 203 · Muslim 376"},
+ {k:["pillar","five"],a:"The five pillars are: Shahadah, Salah, Zakat, fasting in Ramadan, and Hajj for those able.",s:"Bukhari 8 · Muslim 16"},
+ {k:["tawhid"],a:"Scholars commonly describe Tawhid in three aspects: Rububiyyah (Lordship), Uluhiyyah (worship), and Asma wa Sifat (Names & Attributes).",s:"Qur'an 112:1–4 · 1:2–5"},
+ {k:["hijrah","calendar"],a:"The Hijrah took place in 622 CE. During Umar's (RA) caliphate, the Islamic calendar was set to begin from that year.",s:"Tarikh al-Tabari · Bukhari 3934"},
+ {k:["graded","sahih","hasan","daif"],a:"A sahih hadith has a connected chain of upright, precise narrators, with no hidden defect and no contradiction of stronger narrations. A hasan hadith meets the same conditions, except some narrators are slightly less precise.",s:"Muqaddimah Ibn al-Salah"},
+ {k:["kursi"],a:"Ayat al-Kursi (2:255) is described as the greatest verse in the Qur'an.",s:"Muslim 810"}];
+function add(h,me){const d=document.createElement('div');d.className='bub'+(me?' me':'');d.innerHTML=h;$('msgs').appendChild(d);$('msgs').scrollTop=1e9;return d}
+add("Assalamu alaikum! I'm <b>Noor</b> ✦ Every answer I give comes with a source. If I can't find one, I'll tell you instead of guessing.");
+$('sugg').innerHTML=["Does sleep break wudu?","What is Tawhid?","How are hadith graded?","Is music halal?"].map(s=>`<button onclick="q.value=this.textContent;ask()">${s}</button>`).join('');
+function ask(){const v=q.value.trim();if(!v)return;q.value='';add(v.replace(/</g,'&lt;'),1);const t=add('<span class="dots"><span></span><span></span><span></span></span>');
+ setTimeout(()=>{const l=v.toLowerCase(),h=KB.find(e=>e.k.some(k=>l.includes(k)));t.innerHTML=h?`${h.a}<br><span class="src">📖 ${h.s}</span>`:`I don't have a verified, sourced answer for that, so I won't guess 🤲 Scholars may differ on it, so please ask a qualified scholar.<br><span class="src x">🛡 No source: not answered</span>`},900)}
+</script>
+</body>
+</html>
